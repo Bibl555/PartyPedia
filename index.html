@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PartyPedia – The Mario Party reference guide</title>
+  <meta name="description" content="PartyPedia is an unofficial fan reference for the Mario Party series: games, characters, boards, minigames and game terms.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+  <script>
+    // Apply the saved colour theme before the page paints to avoid a flash.
+    try { var th = localStorage.getItem('pp.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#app" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#/" aria-label="PartyPedia">
+        <svg class="brand-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.1 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <span>PartyPedia</span>
+      </a>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label class="sr" for="search-input" data-i18n="search.label">Search the archive</label>
+        <input id="search-input" type="search" data-i18n-placeholder="search.placeholder" placeholder="Search games, characters, boards…">
+      </form>
+
+      <div class="tools">
+        <label class="lang" id="lang-wrap" hidden>
+          <span class="sr" data-i18n="a11y.language">Language</span>
+          <select id="lang-select"></select>
+        </label>
+        <button class="icon-btn" id="theme-btn" type="button" data-i18n-title="theme.toggle" title="Switch colour theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg>
+          <span class="sr" data-i18n="theme.toggle">Switch colour theme</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#/games" data-nav="games" data-i18n="nav.games">Games</a>
+      <a href="#/characters" data-nav="characters" data-i18n="nav.characters">Characters</a>
+      <a href="#/boards" data-nav="boards" data-i18n="nav.boards">Boards</a>
+      <a href="#/minigames" data-nav="minigames" data-i18n="nav.minigames">Minigames</a>
+      <a href="#/glossary" data-nav="glossary" data-i18n="nav.glossary">Glossary</a>
+      <a href="#/timeline" data-nav="timeline" data-i18n="nav.timeline">Timeline</a>
+      <a href="#/favorites" data-nav="favorites" data-i18n="nav.favorites">Favorites</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.disclaimer">PartyPedia is an unofficial fan project. Mario, Mario Party and related names are trademarks of Nintendo. This site is not affiliated with or endorsed by Nintendo.</p>
+    <p><a href="#/about" data-i18n="nav.about">About</a></p>
+  </footer>
+
+  <script src="locales/en.js"></script>
+  <script src="locales/de.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="data/games.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="data/boards.js"></script>
+  <script src="data/minigames.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
