@@ -16,6 +16,7 @@ window.PP_DATA.games = [
   //   platforms: ['Plattform 1', 'Plattform 2'],
   //   developer: 'Entwickler',
   //   summary: 'Kurze Beschreibung in einem oder zwei Sätzen.',
+  //   article: 'mein-artikel',                 // optional: id eines Artikels aus articles.js
   //   highlights: ['Besonderheit 1', 'Besonderheit 2']
   // },
   //

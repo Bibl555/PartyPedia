@@ -2,7 +2,7 @@
 
 PartyPedia ist eine kostenlose, inoffizielle Fan-Website zum Nachschlagen rund um die Mario-Party-Reihe.
 
-**Bereiche:** Spiele, Figuren, Spielbretter, Minispiele und ein Glossar mit Spielbegriffen.
+**Bereiche:** Spiele, Figuren, Spielbretter, Minispiele, ein Glossar mit Spielbegriffen und Artikel.
 
 **Wichtig:** Die Website ist die fertige Oberfläche. Die Inhalte sind noch leer und werden von dir selbst eingetragen. Wie das geht, steht in der **[INHALTE-ANLEITUNG.md](INHALTE-ANLEITUNG.md)**.
 
@@ -11,6 +11,7 @@ PartyPedia ist eine kostenlose, inoffizielle Fan-Website zum Nachschlagen rund u
 - Suche über alle Bereiche (Taste `/` springt in das Suchfeld)
 - Listen mit Filtern und Sortierung
 - Detailseiten mit Verknüpfungen (Spiel → Spielbretter und Minispiele, Spielbrett → Spiel)
+- Ausführliche Artikel mit Formatierung, Bildern, Audio und Video (freie Artikel oder als Teil eines Eintrags)
 - Zeitleiste aller Spiele
 - Favoriten (werden nur im eigenen Browser gespeichert)
 - Zufälliger Eintrag
@@ -87,7 +88,7 @@ Die Oberfläche ist komplett auf Deutsch. Für deine Inhalte kannst du jeden Tex
 
 ## Inhalte eintragen
 
-Alle Inhalte stehen in fünf einfachen Textdateien im Ordner `data` (`games.js`, `characters.js`, `boards.js`, `minigames.js`, `glossary.js`). Sie sind am Anfang leer und enthalten nur eine Vorlage als Kommentar.
+Kurze Einträge stehen in sechs einfachen Textdateien im Ordner `data` (`games.js`, `characters.js`, `boards.js`, `minigames.js`, `glossary.js`, `articles.js`). Sie sind am Anfang leer und enthalten nur eine Vorlage als Kommentar. Die langen Artikeltexte stehen als `.md`-Dateien im Ordner `articles`, Bilder in `images`, Audio und Video in `media`.
 
 Die komplette Anleitung mit Vorlagen, Beispielen, Schreibregeln und Fehlerhilfe steht in der **[INHALTE-ANLEITUNG.md](INHALTE-ANLEITUNG.md)**.
 
@@ -100,10 +101,14 @@ partypedia/
 ├── index.html          Startseite und Rahmen der Website
 ├── css/style.css       Aussehen
 ├── js/app.js           Funktionen (Suche, Seiten, Favoriten)
+├── js/markdown.js      Wandelt Artikeltexte in Seiten um
 ├── js/i18n.js          Sprachen ein- und ausschalten
 ├── locales/en.js       Oberflächentexte Englisch
 ├── locales/de.js       Oberflächentexte Deutsch
-├── data/               Inhalte (Spiele, Figuren, Spielbretter, Minispiele, Glossar), zunächst leer
+├── data/               Kurze Einträge (Spiele, Figuren, Spielbretter, Minispiele, Glossar, Artikelliste), zunächst leer
+├── articles/           Artikeltexte (.md), mit Vorlage _VORLAGE.md
+├── images/             Bilder für Artikel
+├── media/              Audio und Video für Artikel
 ├── INHALTE-ANLEITUNG.md Anleitung zum Eintragen der Inhalte
 ├── assets/favicon.svg  Symbol im Browser-Tab
 ├── LICENSE             Lizenz (MIT)

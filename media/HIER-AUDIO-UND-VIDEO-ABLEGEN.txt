@@ -1,0 +1,3 @@
+In diesen Ordner kommen Audio- und Videodateien fuer deine Artikel (MP3, M4A, OGG, MP4).
+Dateinamen: Kleinbuchstaben, keine Leerzeichen, keine Umlaute, zum Beispiel titelmusik.mp3.
+Grosse Videos besser bei YouTube hochladen und im Artikel per {{youtube: ...}} einbinden.

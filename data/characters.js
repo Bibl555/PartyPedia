@@ -13,6 +13,7 @@ window.PP_DATA.characters = [
   //   id: 'meine-figur',                      // Pflicht: einmalig, Kleinbuchstaben, keine Leerzeichen
   //   name: 'Name der Figur',                 // Pflicht
   //   species: 'Art',                         // optional, daraus entsteht der Filter "Species"
+  //   article: 'mein-artikel',                 // optional: id eines Artikels aus articles.js
   //   description: 'Beschreibung.'            // optional
   // },
 

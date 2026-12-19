@@ -8,8 +8,8 @@
   var L = I18N.L;
   var app = document.getElementById('app');
 
-  var TYPES = ['games', 'characters', 'boards', 'minigames', 'glossary'];
-  var COLOR = { games: 'blue', characters: 'red', boards: 'green', minigames: 'purple', glossary: 'gold' };
+  var TYPES = ['games', 'characters', 'boards', 'minigames', 'glossary', 'articles'];
+  var COLOR = { games: 'blue', characters: 'red', boards: 'green', minigames: 'purple', glossary: 'gold', articles: 'orange' };
   var MG_TYPES = ['4p', '1v3', '2v2', 'battle', 'duel', 'item'];
 
   // ---------- check the content files and collect problems ----------
@@ -23,7 +23,7 @@
     }
     var seen = {};
     D[type] = D[type].filter(function (e) {
-      var name = e && (type === 'games' ? e.title : type === 'glossary' ? L(e.term) : e.name);
+      var name = e && ((type === 'games' || type === 'articles') ? e.title : type === 'glossary' ? L(e.term) : e.name);
       if (!e || !e.id || !name) { PROBLEMS.push(file + ': ' + T('problems.missing')); return false; }
       if (seen[e.id]) { PROBLEMS.push(file + ': ' + T('problems.duplicate', { id: e.id })); return false; }
       seen[e.id] = true;
@@ -39,6 +39,14 @@
   });
   D.minigames.forEach(function (e) {
     if (MG_TYPES.indexOf(e.type) === -1) PROBLEMS.push(T('problems.type', { name: e.name, type: e.type }));
+  });
+  TYPES.forEach(function (type) {
+    if (type === 'articles') return;
+    D[type].forEach(function (e) {
+      if (e.article && !find('articles', e.article)) {
+        PROBLEMS.push(T('problems.article', { name: titleOf(type, e), article: e.article }));
+      }
+    });
   });
   if (PROBLEMS.length) {
     var box = document.createElement('div');
@@ -58,7 +66,7 @@
   function find(type, id) { return D[type].filter(function (e) { return e.id === id; })[0]; }
   function gameTitle(id) { var g = find('games', id); return g ? g.title : id; }
   function titleOf(type, e) {
-    if (type === 'games') return e.title;
+    if (type === 'games' || type === 'articles') return e.title;
     if (type === 'glossary') return L(e.term);
     return e.name;
   }
@@ -68,7 +76,7 @@
       case 'characters': return e.species || '';
       case 'boards': return [gameTitle(e.game), e.theme].filter(Boolean).join(', ');
       case 'minigames': return [gameTitle(e.game), e.type ? T('mgtype.' + e.type) : ''].filter(Boolean).join(', ');
-      case 'glossary': var d = L(e.definition); return d.length > 90 ? d.slice(0, 87).replace(/\s+\S*$/, '') + '…' : d;
+      case 'articles': case 'glossary': var d = L(type === 'articles' ? e.summary : e.definition); return d.length > 90 ? d.slice(0, 87).replace(/\s+\S*$/, '') + '…' : d;
     }
     return '';
   }
@@ -102,6 +110,8 @@
     if (type === 'boards') parts.push(gameTitle(e.game), e.theme, L(e.description));
     if (type === 'minigames') parts.push(gameTitle(e.game), L(e.description), e.type ? T('mgtype.' + e.type) : '');
     if (type === 'glossary') parts.push(L(e.definition));
+    if (type === 'articles') parts.push(L(e.summary), articleText[e.id]);
+    else if (e.article) parts.push(articleText[e.article]);
     return parts.join(' ').toLowerCase();
   }
   function search(query) {
@@ -154,7 +164,8 @@
           match: function (e, v) { return e.type === v; } }
       ]
     },
-    glossary: { filters: [] }
+    glossary: { filters: [] },
+    articles: { filters: [] }
   };
   var listState = {};
 
@@ -198,6 +209,57 @@
     setTitle(T('nav.' + type));
   }
 
+  // ---------- articles (Markdown files in the folder "articles") ----------
+  var articleText = {};
+  var articleLoads = {};
+  var preloadDone = false;
+
+  function articleFile(a) { return a.file || ('articles/' + a.id + '.md'); }
+  function loadArticle(a) {
+    if (!articleLoads[a.id]) {
+      articleLoads[a.id] = fetch(articleFile(a), { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (text) { articleText[a.id] = text; return text; });
+    }
+    return articleLoads[a.id];
+  }
+  function articlesAvailable() { return D.articles.length > 0 && location.protocol !== 'file:' && typeof fetch === 'function'; }
+  function preloadArticles() {
+    if (!articlesAvailable()) { preloadDone = true; return Promise.resolve(); }
+    return Promise.all(D.articles.map(function (a) { return loadArticle(a).catch(function () {}); })).then(function () { preloadDone = true; });
+  }
+  function watchMedia(el) {
+    Array.prototype.forEach.call(el.querySelectorAll('img, audio, video'), function (m) {
+      m.addEventListener('error', function () {
+        var note = document.createElement('span');
+        note.className = 'media-missing';
+        note.textContent = T('article.missingMedia', { path: m.getAttribute('src') });
+        m.replaceWith(note);
+      });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-scroll]'), function (b) {
+      b.addEventListener('click', function () {
+        var target = document.getElementById(b.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+  function fillArticle(host, a) {
+    if (location.protocol === 'file:' || typeof fetch !== 'function') {
+      host.innerHTML = '<p class="empty">' + esc(T('article.local')) + '</p>';
+      return;
+    }
+    host.innerHTML = '<p class="count">' + esc(T('article.loading')) + '</p>';
+    loadArticle(a).then(function (md) {
+      host.innerHTML = PPMarkdown.render(md, { toc: true, tocLabel: T('article.toc') });
+      watchMedia(host);
+    }).catch(function () {
+      host.innerHTML = '<p class="empty">' + esc(T('article.notFound', { file: articleFile(a) })) + '</p>';
+    });
+  }
+  function lead(v) { v = L(v); return v ? '<p class="lead">' + esc(v) + '</p>' : ''; }
+
   // ---------- detail pages ----------
   function para(v) { v = L(v); return v ? '<p>' + esc(v) + '</p>' : ''; }
   function facts(rows) {
@@ -233,7 +295,11 @@
       body += para(e.definition);
       var see = (e.see || []).map(function (sid) { return find('glossary', sid); }).filter(Boolean);
       if (see.length) body += '<h2>' + esc(T('detail.seeAlso')) + '</h2>' + chips('glossary', see);
+    } else if (type === 'articles') {
+      body += lead(e.summary) + '<div class="article" id="article-body"></div>';
     }
+    var art = (type !== 'articles' && e.article) ? find('articles', e.article) : null;
+    if (art) body += '<h2>' + esc(T('article.heading')) + '</h2><div class="article" id="article-body"></div>';
 
     var pager = '';
     if (type === 'games') {
@@ -252,6 +318,10 @@
       '<button class="fav" type="button" aria-pressed="' + fav + '" id="fav-btn">' + esc(T(fav ? 'fav.remove' : 'fav.add')) + '</button></div>' +
       body + '<p class="note">' + esc(T('detail.dataNote')) + '</p></article>' + pager;
 
+    var host = document.getElementById('article-body');
+    var artSrc = type === 'articles' ? e : art;
+    if (host && artSrc) fillArticle(host, artSrc);
+
     var btn = document.getElementById('fav-btn');
     btn.addEventListener('click', function () {
       toggleFav(key);
@@ -264,7 +334,7 @@
 
   // ---------- other pages ----------
   function renderHome() {
-    var steps = [['games', 'blue'], ['characters', 'red'], ['boards', 'green'], ['minigames', 'purple'], ['glossary', 'gold']];
+    var steps = [['games', 'blue'], ['characters', 'red'], ['boards', 'green'], ['minigames', 'purple'], ['glossary', 'gold'], ['articles', 'orange']];
     var path = steps.map(function (s) {
       return '<li><a href="#/' + s[0] + '"><span class="space ' + s[1] + '" aria-hidden="true">' + D[s[0]].length + '</span>' +
         '<span class="label">' + esc(T('nav.' + s[0])) + '</span><span class="sub">' + esc(T('home.entries', { n: D[s[0]].length })) + '</span></a></li>';
@@ -307,6 +377,11 @@
     }
     app.innerHTML = html;
     setTitle(T('search.title'));
+    if (q.trim() && !preloadDone && articlesAvailable()) {
+      preloadArticles().then(function () {
+        if (location.hash.indexOf('#/search/') === 0) renderSearch(decodeURIComponent(location.hash.slice(9)));
+      });
+    }
   }
 
   function renderTimeline() {

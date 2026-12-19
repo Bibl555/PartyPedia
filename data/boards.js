@@ -14,6 +14,7 @@ window.PP_DATA.boards = [
   //   name: 'Name des Spielbretts',           // Pflicht
   //   game: 'mein-spiel',                     // id eines Spiels aus games.js
   //   theme: 'Thema',                         // optional
+  //   article: 'mein-artikel',                 // optional: id eines Artikels aus articles.js
   //   description: 'Beschreibung.'            // optional
   // },
 

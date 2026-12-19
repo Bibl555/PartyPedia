@@ -1,0 +1,2 @@
+In diesen Ordner kommen die Bilder fuer deine Artikel (JPG, PNG oder WebP).
+Dateinamen: Kleinbuchstaben, keine Leerzeichen, keine Umlaute, zum Beispiel spielbrett-1.jpg.

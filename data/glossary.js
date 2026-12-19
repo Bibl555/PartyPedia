@@ -13,6 +13,7 @@ window.PP_DATA.glossary = [
   //   id: 'mein-begriff',                     // Pflicht: einmalig, Kleinbuchstaben, keine Leerzeichen
   //   term: 'Begriff',                        // Pflicht
   //   definition: 'Erklärung des Begriffs.',  // Pflicht
+  //   article: 'mein-artikel',                 // optional: id eines Artikels aus articles.js
   //   see: ['anderer-begriff']                // optional: ids verwandter Begriffe
   // },
   //
