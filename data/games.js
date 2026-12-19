@@ -8,18 +8,18 @@
 window.PP_DATA = window.PP_DATA || {};
 window.PP_DATA.games = [
 
-  // VORLAGE. Zum Aktivieren: die zwei Schrägstriche // am Zeilenanfang entfernen und die Texte ersetzen.
-  // {
-  //   id: 'mein-spiel',                       // Pflicht: einmalig, Kleinbuchstaben, keine Leerzeichen
-  //   title: 'Titel des Spiels',              // Pflicht
-  //   year: 2000,                             // Jahr der Erstveröffentlichung (Zahl ohne Anführungszeichen)
-  //   platforms: ['Plattform 1', 'Plattform 2'],
-  //   developer: 'Entwickler',
-  //   summary: 'Kurze Beschreibung in einem oder zwei Sätzen.',
-  //   article: 'mein-artikel',                 // optional: id eines Artikels aus articles.js
-  //   highlights: ['Besonderheit 1', 'Besonderheit 2']
-  // },
-  //
+// VORLAGE. Zum Aktivieren: die zwei Schrägstriche // am Zeilenanfang entfernen und die Texte ersetzen.
+   {
+     id: 'mario-party-1',                       // Pflicht: einmalig, Kleinbuchstaben, keine Leerzeichen
+     title: 'Mario Party',              // Pflicht
+     year: 1998/99,                             // Jahr der Erstveröffentlichung (Zahl ohne Anführungszeichen)
+     platforms: ['Nintendo 64', 'Nintendo Switch Online'],
+     developer: ['Hudson Soft', 'CAProduction'],
+     summary: 'Kurze Beschreibung in einem oder zwei Sätzen.',
+     article: 'mario-party-1',                 // optional: id eines Artikels aus articles.js
+     highlights: ['Besonderheit 1', 'Besonderheit 2']
+   },
+  
   // Zweisprachig geht so: summary: { en: 'English text', de: 'Deutscher Text' },
 
 ];
